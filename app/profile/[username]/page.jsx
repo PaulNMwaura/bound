@@ -155,7 +155,7 @@ export default function listerPage ({params}) {
       </div>
       <div className="w-full pb-20">
         <Hero id={thisLister._id} thisLister={thisLister} session={session} sessionStatus={status}/>
-        <div className="lg:flex flex-row">
+        <div className="lg:flex flex-row justify-center">
           <div className="w-full lg:w-3/8">
             <Information id={thisLister._id} isLister={isLister} thisLister={thisLister} editingEnabled={editingEnabled} toggleEditing={toggleEditing} session={session} sessionStatus={status} posts={posts} setPosts={setPosts}/>
           </div>
