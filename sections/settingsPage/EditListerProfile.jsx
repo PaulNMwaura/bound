@@ -297,7 +297,7 @@ export const EditListerProfile = ({ thisLister }) => {
                         value={service.type}
                         onChange={(e) => {
                         const newServices = [...formData.services];
-                        newServices[serviceIndex].name = e.target.value;
+                        newServices[serviceIndex].type = e.target.value;
                         setFormData({ ...formData, services: newServices });
                         }}
                         className="border border-black p-2 rounded w-full"

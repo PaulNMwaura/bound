@@ -70,6 +70,7 @@ export const Information = ({id, isLister, thisLister, editingEnabled, toggleEdi
     <section className="text-sm text-black pb-4">
       <div className="flex flex-col items-center p-2">
         <strong className="p-2">Services</strong>
+        <a className="py-1">{thisLister.instructions}</a>
         <div className="w-full bg-[#d6ffe7] rounded-md ">
           {thisLister.services.map((service, index) => (
             <div key={index} className="relative group p-3">
