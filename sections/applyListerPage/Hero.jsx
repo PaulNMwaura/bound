@@ -8,6 +8,7 @@ import cloudinary from "@/lib/cloudinary";
 import Cropper from 'react-cropper';
 import 'cropperjs/dist/cropper.css'; 
 import { useRouter } from "next/navigation";
+import RichTextEditor from "@/components/RichTextEditor";
 
 function capitalizeFirst(str) {
   if (!str) return "";
@@ -302,9 +303,18 @@ export const Hero = ({session, status}) => {
                 </div>
                 <div className="flex flex-col md:flex-row md:justify-between gap-4">
                     <div className="w-full md:px-4 md:rounded-b-lg">
-                        <label className="block text-sm font-medium">About Me</label>
-                        <textarea name="description" placeholder="Brief description of your services. This will be your bio." maxLength={500} value={formData.description} onChange={handleChange} className="border border-black p-2 rounded w-full min-h-80" required />
-                        <div className="text-sm text-gray-500 text-right mb-2">{formData.description.length}/500 Characters</div>
+                        <label className="block text-sm font-medium mb-2">
+                            About Me
+                        </label>
+                        <RichTextEditor
+                            value={formData.description}
+                            onChange={(html) =>
+                            setFormData((prev) => ({
+                                ...prev,
+                                description: html,
+                            }))
+                            }
+                        />
                     </div>
 
                     {/* Service Section */}

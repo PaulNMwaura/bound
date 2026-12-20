@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ConfirmationAlert } from "@/components/ConfirmationAlert";
 import Cropper from "react-cropper";
 import "cropperjs/dist/cropper.css";
+import RichTextEditor from "@/components/RichTextEditor";
 
 function capitalizeFirst(str) {
   if (!str) return "";
@@ -274,9 +275,20 @@ export const EditListerProfile = ({ thisLister }) => {
                 </select>
             </div>
             <div className="w-full">
-                <label className="block text-sm font-medium">About Me</label>
-                <textarea name="description" placeholder="Brief description of your services. This will be your bio." maxLength={300} value={formData.description} onChange={handleChange} className="border border-black p-2 rounded w-full min-h-80" required />
-                <div className="text-sm text-gray-500 text-right">{formData.description.length}/300 Characters</div>
+              <label className="block text-sm font-medium mb-2">
+                About Me
+              </label>
+
+              <RichTextEditor
+                value={formData.description}
+                onChange={(html) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    description: html,
+                  }))
+                }
+                maxLength={300}
+              />
             </div>
             <div className="w-full">
                 <label className="font-medium">Instructions</label>

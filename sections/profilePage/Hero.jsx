@@ -10,7 +10,7 @@ import { BiSolidCommentEdit } from "react-icons/bi";
 import { RiAlertFill } from "react-icons/ri";
 import { redirect } from "next/navigation";
 import { UploadImage } from "@/components/UploadImage";
-
+import DOMPurify from "isomorphic-dompurify";
 
 export const Hero = ({ thisLister, session, sessionStatus, posts, setPosts}) => {
   const [error, setError] = useState(null);
@@ -61,9 +61,12 @@ export const Hero = ({ thisLister, session, sessionStatus, posts, setPosts}) => 
                   </div>
                   <a className="hidden md:block">{thisLister.city}, {thisLister.state}</a>
                 </div>
-                <div className="whitespace-pre-line">
-                  {thisLister.description}
-                </div>
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: DOMPurify.sanitize(thisLister.description || "")
+                  }}
+                  className="prose max-w-none whitespace-pre-line"
+                />
 
                 {/* Message and reviews buttons*/}
                 {!isLister ? (

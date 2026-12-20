@@ -148,7 +148,7 @@ export const Information = ({id, isLister, thisLister, editingEnabled, toggleEdi
             )}
 
             <div className="p-2">
-              <a className="font-bold">Anything you would like John to know?</a>
+              <a className="font-bold">{`Anything you would like ${thisLister.firstname} to know?`}</a>
               <textarea name="specialNote" className="w-full border border-black p-2 text-xs rounded-sm" placeholder="Leave a message here" onChange={(e) => setNote(e.target.value)}/>
             </div>     
             

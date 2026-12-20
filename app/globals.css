@@ -103,3 +103,20 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+/* Tiptap editor */
+.tiptap {
+  min-height: 320px;
+  width: 100%;
+  outline: none;
+  cursor: text;
+}
+
+/* Remove default paragraph margins if desired */
+.tiptap p {
+  margin: 0;
+}
+
+/* Make the entire editor area clickable */
+.tiptap:focus {
+  outline: none;
+}

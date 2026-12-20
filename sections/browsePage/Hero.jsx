@@ -9,6 +9,7 @@ import { redirect, useRouter, useSearchParams } from "next/navigation";
 import { Header } from "./Header";
 import { ListersFound} from "@/components/ListersFound";
 import { Information } from "./Information";
+import DOMPurify from "isomorphic-dompurify";
 
 const getListers = async ({ city = "", state = "", service = "", page = 1, limit = 50 }) => {
     try {
@@ -129,7 +130,7 @@ export const Hero = ({session}) => {
                 {listers &&
                   listers.length > 0 &&
                   listers.map((lister, index) => (
-                    <div key={index} className="pt-3 md:pt-3 p-3 flex flex-col">
+                    <div key={index} className="pt-3 md:pt-3 p-3 flex flex-col shadow-lg">
                       {/* Card Image */}
                       <div className="flex justify-center">
                         {lister.bannerPicture ? (
@@ -149,7 +150,7 @@ export const Hero = ({session}) => {
                       {/* Card Content */}
                       <div className="pt-1 flex justify-between">
                         <div className="text-lg text-black font-bold tracking-tight">
-                          {lister.firstname} {lister.lastname}
+                          @{lister.username}
                         </div>
                         <div className="flex items-center gap-1">
                           <div>
@@ -165,7 +166,9 @@ export const Hero = ({session}) => {
                         </div>
                       </div>
                       <div className="flex justify-between items-center">
-                        <div className="text-sm opacity-60">@{lister.username}</div>
+                        <div className="text-sm opacity-60">
+                            {lister.firstname} {lister.lastname}
+                        </div>
                         <div className="font-normal">{lister.city}, {lister.state}</div>
                       </div>
                       <div className="text-md">
@@ -175,7 +178,7 @@ export const Hero = ({session}) => {
                         {lister.services.map((service, jndex) => (
                           <div
                             key={jndex}
-                            className="px-5 font-normal opacity-40"
+                            className="px-5 font-normal"
                           >
                             {service.name}
                           </div>
@@ -183,9 +186,12 @@ export const Hero = ({session}) => {
                       </div>
                       <div className="pt-1 font-bold">
                         About {lister.firstname}
-                        <div className="font-normal opacity-40">
-                          {lister.description}
-                        </div>
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: DOMPurify.sanitize(lister.description || "")
+                          }}
+                          className="prose max-w-none font-normal"
+                        />
                       </div>
 
                       {/* Buttons Section */}

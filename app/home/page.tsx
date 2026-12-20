@@ -7,10 +7,14 @@ import { Footer } from "@/sections/homePage/Footer";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { Information } from "@/sections/homePage/Information";
+import { IoIosArrowDropdown, IoIosArrowDropup } from "react-icons/io";
 
 export default function Home() {
   const {data: session, status} = useSession();
   const [listedServices, setListedServices] = useState([]);
+  const [viewSignUpInstructions, setViewSignUpInstructions] = useState(false);
+  const [viewListerInstructions, setViewListerInstructions] = useState(false);
+  const [viewSettingsInstructions, setViewSettingsInstructions] = useState(false);
   
   // useEffect(() => {
   //   async function fetchServices() {
@@ -70,18 +74,68 @@ export default function Home() {
           {listedServices.length ? (
             <Information services={listedServices} />
           ):(
-            <div className="pt-20 aspect-video">
-              <div className="w-full flex justify-center aspect-video">
-                <iframe
-                  className="w-full h-full md:w-[580px] md:h-[415px]"
-                  src="https://www.youtube.com/embed/rmjgl45dmow?si=sDPAIRGHxengWH2C"
-                  title="YouTube video player"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                ></iframe>
-              </div>
+            // <div className="pt-20 aspect-video">
+            //   <div className="w-full flex justify-center aspect-video">
+            //     <iframe
+            //       className="w-full h-full md:w-[580px] md:h-[415px]"
+            //       src="https://www.youtube.com/embed/rmjgl45dmow?si=sDPAIRGHxengWH2C"
+            //       title="YouTube video player"
+            //       frameBorder="0"
+            //       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            //       referrerPolicy="strict-origin-when-cross-origin"
+            //       allowFullScreen
+            //     ></iframe>
+            //   </div>
+            // </div>
+            <div className="p-10">
+                {!viewSignUpInstructions ? (
+                  <button className="flex items-center gap-3" onClick={() => setViewSignUpInstructions(true)}>
+                    <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to sign up</h1>
+                    <IoIosArrowDropdown/>
+                  </button>
+                ):(
+                  <div>
+                    <button className="flex items-center gap-3" onClick={() => setViewSignUpInstructions(false)}>
+                      <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to sign up</h1>
+                      <IoIosArrowDropup/>
+                    </button>
+                    <div>
+                      THIS IS A TEST
+                    </div>
+                  </div>
+                )}
+                {!viewListerInstructions ? (
+                  <button className="flex items-center gap-3" onClick={() => setViewListerInstructions(true)}>
+                    <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to set up a lister page</h1>
+                    <IoIosArrowDropdown/>
+                  </button>
+                ):(
+                  <div>
+                    <button className="flex items-center gap-3" onClick={() => setViewListerInstructions(false)}>
+                      <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to set up a lister page</h1>
+                      <IoIosArrowDropup/>
+                    </button>
+                    <div>
+                      THIS IS A TEST
+                    </div>
+                  </div>
+                )}
+                {!viewSettingsInstructions ? (
+                  <button className="flex items-center gap-3" onClick={() => setViewSettingsInstructions(true)}>
+                    <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to edit listing profile</h1>
+                    <IoIosArrowDropdown/>
+                  </button>
+                ):(
+                  <div>
+                    <button className="flex items-center gap-3" onClick={() => setViewSettingsInstructions(false)}>
+                      <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to edit listing profile</h1>
+                      <IoIosArrowDropup/>
+                    </button>
+                    <div>
+                      THIS IS A TEST
+                    </div>
+                  </div>
+                )}              
             </div>
           )}
         </div>
