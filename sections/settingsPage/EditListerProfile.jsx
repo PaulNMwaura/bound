@@ -120,18 +120,30 @@ export const EditListerProfile = ({ thisLister }) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const imageUrl = URL.createObjectURL(file);
+    setCropData(imageUrl);
     setImagePreview(imageUrl);
     setRawImageFile(file);
   };
 
   const getCroppedImage = () => {
-    if (cropperRef.current?.cropper) {
-      const canvas = cropperRef.current.cropper.getCroppedCanvas();
-      const croppedImage = canvas.toDataURL("image/jpeg");
-      setCropData(croppedImage);
-      setImagePreview(croppedImage);
-      setFormData((prev) => ({ ...prev, bannerPicture: croppedImage }));
-    }
+    const cropper = cropperRef.current?.cropper;
+
+    if (!cropper) return;
+
+    const canvas = cropper.getCroppedCanvas();
+
+    if (!canvas) return;
+
+    const croppedImage = canvas.toDataURL("image/jpeg", 0.9);
+
+    setFormData((prev) => ({
+      ...prev,
+      bannerPicture: croppedImage,
+    }));
+
+    setImagePreview(croppedImage);
+    setCropData(null);
+    setRawImageFile(null);
   };
 
     const handleChange = (e) => {
@@ -221,42 +233,54 @@ export const EditListerProfile = ({ thisLister }) => {
   return (
     <div className="p-4 text-sm md:tex-lg">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 items-center justify-center">
-            <div>
-                <label className="block text-sm font-medium text-center">
-                Current Banner Picture:
-                <div className="flex justify-center mt-2">
-                    <input
-                    type="file"
-                    accept="image/*"
-                    ref={fileInputRef}
-                      // onChange={handleImageUpload}
-                    className="hidden"
-                    id="upload-input"
-                    />
-                    <label htmlFor="upload-input" className="btn btn-primary cursor-pointer">
-                        Upload New
-                    </label>
-                </div>
+          <div>
+            <label className="block text-sm font-medium text-center">
+              Current Banner Picture:
+
+              <div className="flex justify-center mt-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  ref={fileInputRef}
+                  onChange={handleImageUpload}
+                  className="hidden"
+                  id="upload-input"
+                />
+
+                <label
+                  htmlFor="upload-input"
+                  className="btn btn-primary cursor-pointer"
+                >
+                  Upload New
                 </label>
-                {rawImageFile && (
-                <>
-                    <Cropper
-                    src={imagePreview}
-                    style={{ height: 300, width: "100%" }}
-                    aspectRatio={16 / 9}
-                    guides={true}
-                    viewMode={1}
-                    ref={cropperRef}
-                    />
-                    <button type="button" onClick={getCroppedImage}>
-                        Save Crop
-                    </button>
-                </>
-                )}
-                {imagePreview && !rawImageFile && (
-                <img src={imagePreview} alt="Banner preview" className="w-full h-48 object-cover mt-2" />
-                )}
-            </div>
+              </div>
+            </label>
+
+            {rawImageFile && (
+              <>
+                <Cropper
+                  src={cropData}
+                  style={{ height: 300, width: "100%" }}
+                  aspectRatio={16 / 9}
+                  guides={true}
+                  viewMode={1}
+                  ref={cropperRef}
+                />
+
+                <button type="button" className="mt-2 btn btn-primary" onClick={getCroppedImage}>
+                  Save Crop
+                </button>
+              </>
+            )}
+
+            {imagePreview && !rawImageFile && (
+              <img
+                src={imagePreview}
+                alt="Banner preview"
+                className="w-full h-48 object-cover mt-2"
+              />
+            )}
+          </div>
             <div className="w-full">
                 <label className="font-medium">Language</label>
                 <input type="text" name="language" value={formData.language} onChange={handleChange} className="border border-black p-2 rounded w-full text-xs md:text-sm" required />
