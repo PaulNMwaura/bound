@@ -8,13 +8,12 @@ import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { Information } from "@/sections/homePage/Information";
 import { IoIosArrowDropdown, IoIosArrowDropup } from "react-icons/io";
+import UserGuide from "@/components/UserGuide";
+import User from "@/models/user";
 
 export default function Home() {
   const {data: session, status} = useSession();
   const [listedServices, setListedServices] = useState([]);
-  const [viewSignUpInstructions, setViewSignUpInstructions] = useState(false);
-  const [viewListerInstructions, setViewListerInstructions] = useState(false);
-  const [viewSettingsInstructions, setViewSettingsInstructions] = useState(false);
   
   // useEffect(() => {
   //   async function fetchServices() {
@@ -33,7 +32,6 @@ export default function Home() {
   if (status === "loading")
     return <div className="heads-up">Loading...</div>;
 
-  // CREATE PAGE THAT REGULAR USERS CAN POST A REQUEST!!! then listers can browse the page and claim posted requests!! -> Ideal addition to website
   return (
     <>
       {/* this needs to be adjusted depending on the page. */}
@@ -88,54 +86,7 @@ export default function Home() {
             //   </div>
             // </div>
             <div className="p-10">
-                {!viewSignUpInstructions ? (
-                  <button className="flex items-center gap-3" onClick={() => setViewSignUpInstructions(true)}>
-                    <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to sign up</h1>
-                    <IoIosArrowDropdown/>
-                  </button>
-                ):(
-                  <div>
-                    <button className="flex items-center gap-3" onClick={() => setViewSignUpInstructions(false)}>
-                      <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to sign up</h1>
-                      <IoIosArrowDropup/>
-                    </button>
-                    <div>
-                      THIS IS A TEST
-                    </div>
-                  </div>
-                )}
-                {!viewListerInstructions ? (
-                  <button className="flex items-center gap-3" onClick={() => setViewListerInstructions(true)}>
-                    <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to set up a lister page</h1>
-                    <IoIosArrowDropdown/>
-                  </button>
-                ):(
-                  <div>
-                    <button className="flex items-center gap-3" onClick={() => setViewListerInstructions(false)}>
-                      <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to set up a lister page</h1>
-                      <IoIosArrowDropup/>
-                    </button>
-                    <div>
-                      THIS IS A TEST
-                    </div>
-                  </div>
-                )}
-                {!viewSettingsInstructions ? (
-                  <button className="flex items-center gap-3" onClick={() => setViewSettingsInstructions(true)}>
-                    <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to edit listing profile</h1>
-                    <IoIosArrowDropdown/>
-                  </button>
-                ):(
-                  <div>
-                    <button className="flex items-center gap-3" onClick={() => setViewSettingsInstructions(false)}>
-                      <h1 className="font-bold uppercase py-4 text-lg md:text-xl">How to edit listing profile</h1>
-                      <IoIosArrowDropup/>
-                    </button>
-                    <div>
-                      THIS IS A TEST
-                    </div>
-                  </div>
-                )}              
+              <UserGuide />  
             </div>
           )}
         </div>

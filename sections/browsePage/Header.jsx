@@ -29,7 +29,7 @@ export const Header = ({username, isLister, setFilters, session, sessionStatus})
 
     setTimeout(() => {
       setDisplayButton(false)
-    }, 10000)
+    }, 20000)
     
     return (
       <header>
