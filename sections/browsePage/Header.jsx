@@ -36,7 +36,7 @@ export const Header = ({username, isLister, setFilters, session, sessionStatus})
         <div className="container py-2 bg-white text-black rounded-b-xl">
           <div className="flex justify-between items-center">
             <div /*onClick={() => redirect("/home")}*/>
-              <Image src={LogoBlack.src} alt="Logo"  width={20} height={20} />
+              <Image src={LogoBlack.src} alt="Logo"  width={40} height={40} />
             </div>
             <div className="hidden md:flex max-w-3/4 lg:max-w-full text-xs lg:text-lg">
               <form onSubmit={handleSubmit} className="flex flex-row justify-between gap-1">

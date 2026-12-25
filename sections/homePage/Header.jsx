@@ -9,8 +9,8 @@ export const Header = ({session}) => {
         <header>
             <div className="container p-2 flex items-center justify-between">
                 <div>
-                    <Image src={LogoBlack.src} alt="Logo"  width={20} height={20} className="dark:hidden" />
-                    <Image src={LogoWhite.src} alt="Logo" width={20} height={20} className="hidden dark:block" />
+                    <Image src={LogoBlack.src} alt="Logo"  width={40} height={40} className="dark:hidden" />
+                    <Image src={LogoWhite.src} alt="Logo" width={40} height={40} className="hidden dark:block" />
                 </div>
                 {!session ? (
                     <div className="flex gap-5 items-center">
