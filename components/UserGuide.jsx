@@ -14,7 +14,7 @@ export default function UserGuide() {
 
   const guides = [
     {
-      title: "How to Sign Up",
+      title: "How To Sign Up",
       description: "Learn how to create your Procklist account.",
       icon: IoPersonAddOutline,
       steps: [
@@ -26,7 +26,7 @@ export default function UserGuide() {
       ],
     },
     {
-      title: "How to Set Up a Lister Page",
+      title: "How To Set Up A Lister Page",
       description: "Learn how to showcase your services on Procklist.",
       icon: IoStorefrontOutline,
       steps: [
@@ -41,7 +41,7 @@ export default function UserGuide() {
       ],
     },
     {
-      title: "How to Edit Your Lister Profile",
+      title: "How To Edit Your Lister Profile",
       description: "Learn how to manage and update your listing.",
       icon: IoSettingsOutline,
       steps: [

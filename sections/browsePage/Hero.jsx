@@ -190,7 +190,7 @@ export const Hero = ({session}) => {
                           dangerouslySetInnerHTML={{
                             __html: DOMPurify.sanitize(lister.description || "")
                           }}
-                          className="prose max-w-none font-normal"
+                          className="prose max-w-none font-normal line-clamp-4"
                         />
                       </div>
 

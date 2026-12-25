@@ -92,13 +92,13 @@ export const Hero = ({ thisLister, session, sessionStatus, posts, setPosts}) => 
                 </div>
                 ):(
                   <div className="mt-4 w-full flex justify-between text-xs md:text-lg gap-2">
-                    <a href={`/dashboard/${thisLister.username}`} className="w-full text-black hover:text-white bg-black/5 p-1 font-medium rounded-lg text-sm text-center dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800">
+                    <a href={`/dashboard/${thisLister.username}`} className="w-full text-black bg-black/5 p-1 font-medium rounded-lg text-sm text-center hover:bg-blue-500 focus:ring-blue-800">
                       Dashboard
                     </a>
-                    <a href={"/settings"} className="w-full text-black hover:text-white bg-black/5 p-1 font-medium rounded-lg text-sm text-center dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800">
+                    <a href={"/settings"} className="w-full text-black bg-black/5 p-1 font-medium rounded-lg text-sm text-center hover:bg-blue-500 focus:ring-blue-800">
                       Edit Profile
                     </a>
-                    <button type="button" className="w-full text-black hover:text-white bg-black/5 p-1 font-medium rounded-lg text-sm text-center dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800" onClick={() => setShowUploadModal(true)}>
+                    <button type="button" className="w-full text-black bg-black/5 p-1 font-medium rounded-lg text-sm text-center hover:bg-blue-500 focus:ring-blue-800" onClick={() => setShowUploadModal(true)}>
                       Upload Image
                     </button>
                   </div>
